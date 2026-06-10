@@ -1,0 +1,59 @@
+.login-page{
+    background: #F5F5F5;
+    height: 100vh;
+}
+.upper-section{
+    background-image: url('/assets/login-bg.svg');
+    height: 60%;
+    background-size: cover;
+    background-position: center;
+     display: flex;
+    justify-content: center;
+}
+.login-logo{
+    margin-top: 5vh;
+    background-image: url('/assets/login-logo.svg');
+    height: 55%;
+    width: 55%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+.middle-section{
+    height: 20%;
+    padding: 2rem;
+}
+h2{
+    letter-spacing: 2%;
+}
+
+.middle-continue{
+    letter-spacing: -2%;
+}
+.lower-section{
+    height: 20%;
+    padding: 2rem;
+    position: relative;
+}
+.google-button{
+    background-color: #FFFFFF;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    border: 3px solid #F5F5F5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0px 12px 25px 0px #0000000F;
+    gap: 0.5rem;;
+}
+.terms-privacy{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+}

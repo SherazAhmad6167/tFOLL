@@ -1,0 +1,91 @@
+<div class="menu text-black">
+    <div class="font-bold text-3xl" style="line-height: 140%; letter-spacing: 2%;">Menu</div>
+    <div class="flex gap-3 mt-4 items-center">
+        <div>
+            <img [src]="user?.profilePic || '/assets/home.svg'" class="profile h-10 w-10" />
+        </div>
+        <div>
+            <div class="font-semibold text-[12px]" style="line-height: 140%; letter-spacing: -2%;">{{user?.username}}
+            </div>
+            <div class="text-[#00000066] font-semibold text-[9px]" style="line-height: 140%; letter-spacing: -2%;">Rank
+                1</div>
+        </div>
+    </div>
+    <div class="mt-5 w-full bg-[#FFFFFF] rounded-3xl p-5 pl-9 pr-9 shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;">
+
+        <div class="flex justify-between items-center py-3" routerLink="/home">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/home.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Home</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+        <div class="border-t border-[#F1F1F1]"></div>
+
+        <div class="flex justify-between items-center py-3">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/follow.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Follow</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+    </div>
+
+
+    <div class="mt-6 w-full bg-[#FFFFFF] rounded-3xl p-5 pl-9 pr-9 shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;">
+
+        <div class="flex justify-between items-center py-3" routerLink="/swap">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/swap.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Swap</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+        <div class="border-t border-[#F1F1F1]"></div>
+
+        <div class="flex justify-between items-center py-3" routerLink="/wallet">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/wallet.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Wallet</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+        <div class="border-t border-[#F1F1F1]"></div>
+
+        <div class="flex justify-between items-center py-3" routerLink="/messages">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/messages.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Messages</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+        <div class="border-t border-[#F1F1F1]"></div>
+
+        <div class="flex justify-between items-center py-3" routerLink="/ranks">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/ranks.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">Ranks</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+
+        <div class="border-t border-[#F1F1F1]"></div>
+        <div class="flex justify-between items-center py-3" routerLink="/profile">
+            <div class="flex gap-4 items-center">
+                <img src="/assets/about.svg" class="h-4 w-4" />
+                <span class="font-semibold text-[12px]">About Us</span>
+            </div>
+            <img src="/right-arrow.svg" class="h-3 w-3" />
+        </div>
+    </div>
+
+    <div class="mt-8 w-full font-bold text-[12px] bg-[#FFFFFF] text-[#41CACF] rounded-3xl p-5 flex justify-center items-center shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;" (click)="logout()">Log Out</div>
+</div>

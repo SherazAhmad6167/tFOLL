@@ -1,0 +1,141 @@
+<div class="wallet p-5 mt-4 w-full">
+    <div class=" w-full font-bold text-[12px] bg-[#FFFFFF] rounded-[50px] p-3 flex flex-col justify-center items-center shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;">
+        <div class=" w-full h-56 font-bold text-[12px] rounded-[50px] p-3 flex justify-center items-center shadow-md"
+            style="background: linear-gradient(90.19deg, #41CACF 0.15%, #4CE3E9 99.83%);">
+            <div class="flex flex-col gap-4 justify-between items-center">
+                <div class="font-semibold text-[12px] text-[#000000B2]">
+                    Total value in USD
+                </div>
+                <div class="font-semibold text-4xl">
+                    ${{ totalUsd | number:'1.2-2' }}
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 py-4">
+
+            <div class="flex gap-8 text-center">
+
+                <!-- Send -->
+                <div class="flex-1 flex flex-col items-center justify-center" (click)="openSendModal()">
+                    <img src="/assets/send.svg" class="h-4.5 w-4 mb-1 opacity-70" />
+                    <span class="text-[7px] text-[#878787]">Send</span>
+                </div>
+
+                <!-- Divider -->
+                <div class="w-px bg-[#E8E8E8]"></div>
+
+                <!-- Receive -->
+                <div class="flex-1 flex flex-col items-center justify-center">
+                    <img src="/assets/receive.svg" class="h-4.5 w-4 mb-1 opacity-70" />
+                    <span class="text-[7px] text-[#878787]">Receive</span>
+                </div>
+
+                <!-- Divider -->
+                <div class="w-px bg-[#E8E8E8]"></div>
+
+                <!-- Transfer -->
+                <div class="flex-1 flex flex-col items-center justify-center">
+                    <img src="/assets/transfer.svg" class="h-3.5 w-4 mb-1 opacity-70" />
+                    <span class="text-[7px] text-[#878787]">Transfer</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <div class="mt-4 p-4 flex justify-between">
+        <div class="text-[#112218] text-[12px]">Coins</div>
+        <div class="text-[#7C8970] text-[12px]">Show Mainnet</div>
+    </div>
+
+    <div class="mt-4">
+        <div class=" w-full text-[12px] flex justify-between items-center mb-4 rounded-[15px] p-4 bg-[#FFFFFF]"
+            style="line-height: 140%; letter-spacing: 2%; box-shadow: 0px 0px 4px 0px #FFFFFF;"
+            *ngFor="let coin of coins">
+            <div class="flex gap-4 items-center">
+                <div><img [src]="coin.image" class="h-9 w-9 profile" /></div>
+                <div class="">
+                    <div class="text-[12px] text-[#343434] font-semibold"
+                        style="line-height: 140%; letter-spacing: -2%;">{{ coin.symbol }}
+                    </div>
+                </div>
+            </div>
+            <div class="text-[15px] font-semibold text-black">{{ coin.balance | number: '1.2-2'}}</div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<div class="modal-backdrop" *ngIf="isSendModalOpen" (click)="closeSendModal()">
+    <div class="modal-box w-[90%] pl-8 pr-8 pt-7 pb-9" (click)="$event.stopPropagation()">
+
+        <!-- Dropdown -->
+        <div class="mb-5 mt-5">
+            <label class="font-semibold text-[12px] mb-1 block pl-3">Send</label>
+            <div class="flex items-center bg-[#FEFDFD] justify-between rounded-full px-4 py-2 cursor-pointer"
+                style="box-shadow: 0px 0px 4px 0px #00000026;">
+                <div class="flex items-center gap-2">
+                    <img src="/assets/login-logo.svg" class="w-6 h-6 rounded-full" />
+                    <span class="font-medium text-[#888888] text-[12px]">tFOLL</span>
+                </div>
+                <span class="text-[#42CDD2] text-xl">›</span>
+            </div>
+        </div>
+
+        <!-- Wallet Address -->
+        <div class="mb-5">
+            <label class="font-semibold text-[12px] mb-1 block pl-3 text-black">Wallet Address</label>
+            <input type="text"  [(ngModel)]="receiverUid" placeholder="Please enter BIT-20 address."
+                class="w-full text-[#9B9B9B] bg-[#FEFDFD] rounded-[20px] px-4 py-3 outline-none text-sm"
+                style="box-shadow: 0px 0px 4px 0px #00000026;" />
+        </div>
+
+        <!-- Amount -->
+        <div class="mb-6">
+            <label class="font-semibold text-[12px] mb-1 block pl-3 text-black">Amount</label>
+            <input type="number" [(ngModel)]="sendAmount" placeholder="Please enter amount to send."
+                class="w-full bg-[#FEFDFD] text-[#9B9B9B] rounded-[20px] px-4 py-3 outline-none text-sm"
+                style="box-shadow: 0px 0px 4px 0px #00000026;" />
+        </div>
+
+        <!-- Button -->
+        <button
+            class="w-full mt-2 bg-gradient-to-r from-[#43CED3] to-[#4ADEE4]  text-[12px] py-3 rounded-[15px] font-bold"
+            (click)="sendTfoll()">
+            SEND
+        </button>
+
+        <div *ngIf="sendError" class="text-red-600 mt-2">{{ sendError }}</div>
+
+    </div>
+</div>
+
+
+
+
+
+<div class="modal-backdrop" *ngIf="isAddressModalOpen" (click)="closeAddressModal()">
+    <div class="modal-box w-[90%] pl-8 pr-8 pt-7 pb-9" (click)="$event.stopPropagation()">
+         <div class="mb-6 mt-5">
+            <label class="font-semibold text-[12px] mb-1 block pl-3 text-black">Your BIT-20 Address</label>
+            <input  [(ngModel)]="userUid" readonly placeholder="User’s uuid"
+                class="w-full bg-[#FEFDFD] text-[#9B9B9B] rounded-[20px] px-4 py-3 outline-none text-sm"
+                style="box-shadow: 0px 0px 4px 0px #00000026;" />
+        </div>
+
+        <!-- Button -->
+        <button
+            class="w-full mt-2 bg-gradient-to-r from-[#43CED3] to-[#4ADEE4]  text-[12px] py-3 rounded-[15px] font-bold"
+            (click)="copyAddress()">
+            COPY
+        </button>
+    </div>
+</div>

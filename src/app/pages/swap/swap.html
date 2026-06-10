@@ -1,0 +1,58 @@
+<div class="swap p-5 mt-2 w-full">
+    <div class="relative w-full font-bold text-[12px] bg-[#FFFFFF] rounded-[50px] p-3 flex flex-col justify-center items-center shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;">
+        <button class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[70px] z-20
+           h-8 w-16 flex items-center justify-center
+           bg-[#F4F7F6] rounded-[50%]"  (click)="toggleSwap()">
+
+            <img src="/assets/swap-screen.svg" class="h-4 w-5" />
+
+        </button>
+        <div class="relative w-full h-56 font-bold text-[12px] rounded-[50px] p-3 flex justify-center items-center shadow-md"
+            style="background: linear-gradient(90.19deg, #41CACF 0.15%, #4CE3E9 99.83%);">
+            <div class="absolute top-8 left-8">
+                <img  [src]="fromCoin === 'tfoll' ? '/assets/login-logo.svg' : '/assets/bitcoin.svg'" class="h-10 w-10 profile" />
+            </div>
+            <div class="flex flex-col gap-8 justify-between items-center">
+                <div class="font-semibold text-[12px] text-[#000000B2]">
+                    You Pay ({{ fromCoin.toUpperCase() }})
+                </div>
+                <div class="font-semibold text-4xl text-black">
+                    <input type="number" [(ngModel)]="amount" (input)="calculate()"
+                        class="font-bold text-4xl text-center w-full bg-transparent outline-none" />
+                </div>
+                <div class="font-semibold text-[12px] text-black">
+                    Balance: {{ getBalance(fromCoin) }}
+                </div>
+            </div>
+        </div>
+        <div class="relative mt-3 w-full h-56 font-bold text-[12px] rounded-[50px] p-3 flex justify-center items-center shadow-md"
+            style="background: linear-gradient(90.19deg, #41CACF 0.15%, #4CE3E9 99.83%);">
+            <div class="absolute top-8 left-8">
+                <img [src]="toCoin === 'tfoll' ? '/assets/login-logo.svg' : '/assets/bitcoin.svg'" class="h-10 w-10 profile" />
+            </div>
+            <div class="flex flex-col gap-8 justify-between items-center">
+                <div class="font-semibold text-[12px] text-[#000000B2]">
+                    You Receive ({{ toCoin.toUpperCase() }})
+                </div>
+                <div class="font-semibold text-4xl text-black">
+                    <div class="font-bold text-4xl">
+                        {{ receiveAmount | number:'1.2-2' }}
+                    </div>
+                </div>
+                <div class="font-semibold text-[12px] text-black">
+                     Balance: {{ getBalance(toCoin) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-2 font-normal flex justify-center items-center text-[10px] text-[#878787]">1 tFOLL = 0.5 tUSD
+        </div>
+
+        <button
+            class="w-[70%] mt-8 mb-4 bg-gradient-to-r from-[#4BE1E7] to-[#42CCD1]  text-[15px] py-3 rounded-[50px] font-bold" (click)="doSwap()">
+            Swap
+        </button>
+
+    </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="notifications p-5 pt-0 text-black">
+
+    <div class="mt-6 flex gap-6 items-center">
+
+        <div (click)="setActiveTab('all')" class="cursor-pointer w-fit">
+            <div class="font-semibold inline-block pb-1"
+                [ngClass]="activeTab === 'all' ? 'opacity-100 text-base border-b-3 border-black' : 'opacity-50 text-base border-b-2 border-transparent'"
+                style="line-height: 140%; letter-spacing: 2%;">
+                All
+            </div>
+        </div>
+
+        <div (click)="setActiveTab('people')" class="cursor-pointer w-fit">
+            <div class="font-semibold inline-block pb-1"
+                [ngClass]="activeTab === 'people' ? 'opacity-100 text-base border-b-3 border-black' : 'opacity-50 text-base border-b-2 border-transparent'"
+                style="line-height: 140%; letter-spacing: 2%;">
+                People you follow
+            </div>
+        </div>
+
+        <div (click)="setActiveTab('coins')" class="cursor-pointer w-fit">
+            <div class="font-semibold inline-block pb-1"
+                [ngClass]="activeTab === 'coins' ? 'opacity-100 text-base border-b-3 border-black' : 'opacity-50 text-base border-b-2 border-transparent'"
+                style="line-height: 140%; letter-spacing: 2%;">
+                Coins
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="mt-6 w-full" style="line-height: 140%; letter-spacing: -2%;">
+        <div *ngIf="activeTab === 'all'" class="">
+            <div class=" w-full text-[12px] flex items-center mb-4" style="line-height: 140%; letter-spacing: 2%;">
+                <div class="flex gap-4 items-center">
+                    <div><img src="/assets/random-profile.svg" class="h-8 w-8 profile" /></div>
+                    <div class="flex gap-6">
+                        <div class="text-[12px] font-semibold" style="line-height: 140%; letter-spacing: -2%;">User123
+                        </div>
+                        <div class="text-[12px]" style="line-height: 140%; letter-spacing: -2%;">started following you.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mt-6 w-full" style="line-height: 140%; letter-spacing: -2%;">
+        <div *ngIf="activeTab === 'people'" class="">
+            <div class=" w-full text-[12px] flex items-center mb-4" style="line-height: 140%; letter-spacing: 2%;">
+                <div class="flex gap-4 items-center">
+                    <div><img src="/assets/random-profile.svg" class="h-8 w-8 profile" /></div>
+                    <div class="flex gap-6">
+                        <div class="text-[12px] font-semibold" style="line-height: 140%; letter-spacing: -2%;">User123
+                        </div>
+                        <div class="text-[12px]" style="line-height: 140%; letter-spacing: -2%;">following that person.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="activeTab === 'coins'" class="">
+        <div class=" w-full text-[12px] flex justify-between items-center mb-4"
+            style="line-height: 140%; letter-spacing: 2%;" *ngFor="let coin of coins">
+            <div class="flex gap-4 items-center">
+                <div><img [src]="coin.image" class="h-8 w-8 profile" /></div>
+                <div class="">
+                    <div class="text-[12px] font-semibold" style="line-height: 140%; letter-spacing: -2%;">{{ coin.name
+                        }}</div>
+                    <div class="text-[12px] text-[#949393]" style="line-height: 140%; letter-spacing: -2%;">{{
+                        coin.symbol }}
+                    </div>
+                </div>
+            </div>
+            <div class="text-[12px] font-semibold">{{ coin.balance }}</div>
+        </div>
+    </div>
+
+</div>

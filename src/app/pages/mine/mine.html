@@ -1,0 +1,107 @@
+<div class="mine p-5 w-full">
+    <div class="w-full flex flex-col items-center justify-center mt-6">
+        <div class=" h-44 w-44 profile">
+            <img [src]="user?.profilePic || '/assets/home.svg'" class="profile h-44 w-44" />
+        </div>
+        <div class="mt-2 font-semibold text-black" style="line-height: 140%; letter-spacing: -2%;">user's uid</div>
+
+    </div>
+    <!-- Balance Section -->
+    <div class="mt-6 flex justify-center">
+        <div class="flex justify-between w-full max-w-44">
+
+            <!-- Item 1 -->
+            <div class="flex flex-col items-center">
+                <div class="text-[12px] font-semibold text-black">{{user.balance.tfoll | number: '1.2-2'}}</div>
+                <div class="flex items-center gap-1 mt-1">
+                    <img src="/assets/login-logo.svg" class="h-4 w-4 rounded-full" />
+                    <span class="text-[11px] text-black">tFOLL</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex flex-col items-center">
+                <div class="text-[12px] font-semibold text-black">0.00</div>
+                <div class="flex items-center gap-1 mt-1">
+                    <img src="/assets/foll.svg" class="h-4 w-4 rounded-full" />
+                    <span class="text-[11px] text-black">tFOLL</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="mt-6 w-full font-bold text-[12px] rounded-2xl p-5 flex justify-center items-center shadow-md"
+        [ngClass]="isMining ? 'bg-[#C4C4C4] text-white' : 'bg-[#41CACF] text-white'" (click)="startMining()">
+        {{ isMining ? formatTime(remainingTime) : 'FOLLOW' }}
+    </div>
+
+    <div class="mt-6">
+        <div class="flex justify-between w-full">
+
+            <!-- Item 1 -->
+            <div class="flex flex-col gap-1">
+                <div class="text-[12px] text-[#868686]">Referrals</div>
+                <div class="text-[10px] font-bold text-black">{{ user?.referrals?.length || 0 }}</div>
+                <div class="h-2 w-20 bg-[#41CACF] rounded-[15px]"></div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex flex-col gap-1">
+                <div class="text-[12px] text-[#868686]">Following per day</div>
+                <div class="text-[10px] font-bold text-black">{{ 5 }}</div>
+                <div class="h-2 w-20 bg-[#41CACF] rounded-[15px]"></div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <div class="text-[12px] text-[#868686]">Following</div>
+                <div class="text-[10px] font-bold text-black">{{ followingCount }}</div>
+                <div class="h-2 w-20 bg-[#41CACF] rounded-[15px]"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="mt-10 w-full text-[12px] bg-[#FFFFFF] rounded-2xl p-5 pl-7 pr-7 flex justify-between items-center shadow-md"
+        style="line-height: 140%; letter-spacing: 2%;">
+        <div class="flex gap-4 items-center">
+            <div><img src="/assets/invite.svg" class="h-8 w-8" /></div>
+            <div class="">
+                <div class="text-[10px] text-[#112218]" style="line-height: 140%; letter-spacing: -2%;">Invites friends
+                    and follow +1 daily</div>
+                <div class="text-[8px] text-black" style="line-height: 140%; letter-spacing: -2%;"> {{ referralLink }}</div>
+            </div>
+        </div>
+        <div (click)="copyReferralLink()"><img src="/assets/copy.svg" class="h-5 w-3" /></div>
+    </div>
+
+</div>
+
+
+
+
+<div class="modal-backdrop" *ngIf="isFollowModalOpen" (click)="closeFollowModal()">
+    <div class="modal-box w-[90%] p-4 pt-7 pb-9" (click)="$event.stopPropagation()">
+        <div class="flex flex-col gap-2 justify-center items-center">
+            <div class="font-semibold text-[12px] text-black" style="line-height: 140%; letter-spacing: 2%;">Your Referrals: {{referrals}}
+            </div>
+            <div class="font-medium text-[12px] text-[#00000066]" style="line-height: 140%; letter-spacing: 2%;">You can
+                follow up to 5 users today!</div>
+        </div>
+
+        <div class="mt-6 flex justify-between items-center" *ngFor="let user of users">
+            <div class="flex gap-4 items-center">
+                <div><img src="/random-profile.svg" class="h-10 w-10 profile" /></div>
+                <div class="text-black">
+                    {{ user.name }}
+                </div>
+            </div>
+            <div class="px-6 font-semibold text-[12px] rounded-lg py-1.5 text-black"
+                [ngClass]="user.followed ? 'bg-[#C4C4C4]' : 'bg-[#41CACF] text-white'" (click)="followUser(user)">
+                {{ user.followed ? 'Following' : 'Follow' }}
+            </div>
+        </div>
+
+    </div>
+</div>

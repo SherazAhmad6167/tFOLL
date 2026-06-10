@@ -1,0 +1,30 @@
+<div class="footer">
+
+  <div routerLink="/home" routerLinkActive="active">
+    <span><img src="/assets/home.svg" class="h-6 w-6"></span>
+    <span class="footer-text">Home</span>
+  </div>
+
+  <div routerLink="/mine" routerLinkActive="active">
+    <span><img src="/assets/mining.svg" class="h-6 w-6"></span>
+    <span class="footer-text">Mine</span>
+  </div>
+
+  <div routerLink="/wallet" routerLinkActive="active">
+    <span><img src="/assets/events.svg" class="h-5 w-5"></span>
+    <span class="footer-text">Wallet</span>
+  </div>
+
+  <div routerLink="/swap" routerLinkActive="active">
+    <span><img src="/assets/swap.svg" class="h-5 w-5"></span>
+    <span class="footer-text">Swap</span>
+  </div>
+
+  <div routerLink="/profile">
+    <span>
+      <img [src]="user?.profilePic || '/assets/home.svg'" class="profile h-7 w-7" />
+    </span>
+    <span class="footer-text">Profile</span>
+  </div>
+
+</div>
